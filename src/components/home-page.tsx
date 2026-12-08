@@ -11,7 +11,7 @@ import {
   Truck,
   X,
 } from "lucide-react";
-import { SITE, WA_BOOK, whatsappHref } from "@/lib/site";
+import { FAQ, HOURS, SITE, WA_BOOK, whatsappHref } from "@/lib/site";
 
 const NAV = [
   { href: "#sobre", label: "Sobre" },
@@ -24,48 +24,26 @@ const NAV = [
 const SERVICES = [
   {
     title: "Banho",
+    to: "/banho",
     image: "/images/banho.jpg",
     alt: "Cachorro pequeno sendo secado com toalha em um ambiente calmo",
     text: "Um banho feito com calma, respeitando o tempo do pet. Inclui corte de unhas e limpeza dos ouvidos.",
   },
   {
     title: "Tosa",
+    to: "/tosa",
     image: "/images/tosa.jpg",
     alt: "Schnauzer recém-tosado em um ambiente de estética pet",
     text: "Tosa higiênica, tosa na máquina ou na tesoura, com finalização. O formato segue o conforto e a pelagem de cada pet.",
   },
   {
     title: "Táxi dog",
+    to: "/taxi-dog",
     image: "/images/taxi.jpg",
     alt: "Cachorro pequeno em uma caixa de transporte, pronto para o deslocamento",
     text: "Buscamos e devolvemos o pet. A região atendida é confirmada no WhatsApp, antes de marcar.",
   },
-];
-
-const HOURS = [
-  ["Segunda a sexta", "9h às 17h"],
-  ["Sábado", "9h às 16h"],
-  ["Domingo", "Fechado"],
-];
-
-const FAQ = [
-  {
-    q: "Como eu agendo?",
-    a: "Pelo WhatsApp. Conte o nome do pet, o porte e se é a primeira vez. O horário é confirmado por lá.",
-  },
-  {
-    q: "Quais serviços vocês fazem?",
-    a: "Banho, tosa e táxi dog. Não fazemos atendimento veterinário nem exames.",
-  },
-  {
-    q: "O táxi dog chega no meu bairro?",
-    a: "A região muda conforme a agenda do dia. Pergunte no WhatsApp antes de confirmar o horário.",
-  },
-  {
-    q: "Vocês passam o valor antes?",
-    a: "Sim. O valor é combinado no WhatsApp, depois de entender o porte e a pelagem. Não publicamos tabela no site.",
-  },
-];
+] as const;
 
 function Wordmark({ light = false }: { light?: boolean }) {
   return (
@@ -190,7 +168,11 @@ export function HomePage() {
               <div className="flex items-center gap-2">
                 <Star className="size-4 text-gold" aria-hidden />
                 <dt className="sr-only">Avaliação</dt>
-                <dd>Nota 5,0 no Google</dd>
+                <dd>
+                  <a href={SITE.google} className="underline-offset-4 hover:underline">
+                    Nota 5,0 no Google
+                  </a>
+                </dd>
               </div>
               <div className="flex items-center gap-2">
                 <Clock className="size-4 text-gold" aria-hidden />
@@ -249,8 +231,13 @@ export function HomePage() {
                 <article key={service.title} className="overflow-hidden rounded-card bg-paper">
                   <img src={service.image} alt={service.alt} className="aspect-[4/3] w-full object-cover" />
                   <div className="p-6">
-                    <h3 className="text-3xl">{service.title}</h3>
+                    <h3 className="text-3xl">
+                      <Link to={service.to}>{service.title}</Link>
+                    </h3>
                     <p className="mt-3 text-muted">{service.text}</p>
+                    <Link to={service.to} className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-gold-ink">
+                      Saiba mais
+                    </Link>
                   </div>
                 </article>
               ))}
@@ -277,6 +264,7 @@ export function HomePage() {
                 icon: Star,
                 title: "Nota 5,0 no Google",
                 text: "A ficha do Google Empresa está ativa. A nota registrada é 5,0.",
+                href: SITE.google,
               },
               {
                 icon: Truck,
@@ -288,6 +276,14 @@ export function HomePage() {
                 <item.icon className="size-5 text-gold-ink" aria-hidden />
                 <h3 className="mt-4 text-3xl">{item.title}</h3>
                 <p className="mt-2 text-muted">{item.text}</p>
+                {"href" in item ? (
+                  <a
+                    href={item.href}
+                    className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-gold-ink underline-offset-4 hover:underline"
+                  >
+                    Ver a ficha no Google
+                  </a>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -407,7 +403,7 @@ export function HomePage() {
               className="h-80 w-full rounded-card border-0 bg-cream lg:h-full lg:min-h-96"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              src={`https://maps.google.com/maps?q=${encodeURIComponent(SITE.mapsQuery)}&z=16&output=embed`}
+              src={`https://maps.google.com/maps?q=place_id:${SITE.placeId}&z=16&output=embed`}
             />
           </div>
         </section>
@@ -420,6 +416,13 @@ export function HomePage() {
             <p className="mt-4 max-w-xs text-sm text-paper/70">
               Banho, tosa e táxi dog. Cuidado de família no Jardim Cocaia.
             </p>
+            <address className="mt-4 text-sm text-paper/75 not-italic">
+              {SITE.addressLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </address>
           </div>
           <div className="text-sm">
             <p className="font-medium">Contato</p>
@@ -429,6 +432,24 @@ export function HomePage() {
             <a className="mt-2 block text-paper/75 hover:text-paper" href={SITE.instagram}>
               Instagram {SITE.instagramHandle}
             </a>
+            <a className="mt-2 block text-paper/75 hover:text-paper" href={SITE.facebook}>
+              Facebook
+            </a>
+            <a className="mt-2 block text-paper/75 hover:text-paper" href={SITE.google}>
+              Google
+            </a>
+            <Link to="/banho" className="mt-2 block text-paper/75 hover:text-paper">
+              Banho
+            </Link>
+            <Link to="/tosa" className="mt-2 block text-paper/75 hover:text-paper">
+              Tosa
+            </Link>
+            <Link to="/taxi-dog" className="mt-2 block text-paper/75 hover:text-paper">
+              Táxi dog
+            </Link>
+            <Link to="/atendimento" className="mt-2 block text-paper/75 hover:text-paper">
+              Como agendar
+            </Link>
             <Link to="/privacidade" className="mt-2 block text-paper/75 hover:text-paper">
               Privacidade
             </Link>

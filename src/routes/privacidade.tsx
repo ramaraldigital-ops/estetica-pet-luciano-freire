@@ -1,16 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/privacidade")({
-  head: () => ({
-    meta: [
-      { title: "Privacidade · Estética Pet Luciano Freire" },
-      {
-        name: "description",
-        content:
-          "Este site da Estética Pet Luciano Freire não coleta dados. O agendamento acontece no WhatsApp.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Privacidade · Estética Pet Luciano Freire",
+      description:
+        "Este site da Estética Pet Luciano Freire não coleta dados. O agendamento acontece no WhatsApp.",
+      path: "/privacidade",
+    }),
   component: PrivacyPage,
 });
 

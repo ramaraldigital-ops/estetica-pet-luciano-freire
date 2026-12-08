@@ -10,11 +10,25 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AtendimentoRouteImport } from './routes/atendimento'
+import { Route as BanhoRouteImport } from './routes/banho'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as TaxiDogRouteImport } from './routes/taxi-dog'
+import { Route as TosaRouteImport } from './routes/tosa'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AtendimentoRoute = AtendimentoRouteImport.update({
+  id: '/atendimento',
+  path: '/atendimento',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BanhoRoute = BanhoRouteImport.update({
+  id: '/banho',
+  path: '/banho',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
@@ -22,31 +36,65 @@ const PrivacidadeRoute = PrivacidadeRouteImport.update({
   path: '/privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TaxiDogRoute = TaxiDogRouteImport.update({
+  id: '/taxi-dog',
+  path: '/taxi-dog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TosaRoute = TosaRouteImport.update({
+  id: '/tosa',
+  path: '/tosa',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/atendimento': typeof AtendimentoRoute
+  '/banho': typeof BanhoRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/taxi-dog': typeof TaxiDogRoute
+  '/tosa': typeof TosaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/atendimento': typeof AtendimentoRoute
+  '/banho': typeof BanhoRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/taxi-dog': typeof TaxiDogRoute
+  '/tosa': typeof TosaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/atendimento': typeof AtendimentoRoute
+  '/banho': typeof BanhoRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/taxi-dog': typeof TaxiDogRoute
+  '/tosa': typeof TosaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/privacidade'
+  fullPaths:
+    '/' | '/atendimento' | '/banho' | '/privacidade' | '/taxi-dog' | '/tosa'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/privacidade'
-  id: '__root__' | '/' | '/privacidade'
+  to: '/' | '/atendimento' | '/banho' | '/privacidade' | '/taxi-dog' | '/tosa'
+  id:
+    | '__root__'
+    | '/'
+    | '/atendimento'
+    | '/banho'
+    | '/privacidade'
+    | '/taxi-dog'
+    | '/tosa'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AtendimentoRoute: typeof AtendimentoRoute
+  BanhoRoute: typeof BanhoRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
+  TaxiDogRoute: typeof TaxiDogRoute
+  TosaRoute: typeof TosaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +106,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/atendimento': {
+      id: '/atendimento'
+      path: '/atendimento'
+      fullPath: '/atendimento'
+      preLoaderRoute: typeof AtendimentoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/banho': {
+      id: '/banho'
+      path: '/banho'
+      fullPath: '/banho'
+      preLoaderRoute: typeof BanhoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacidade': {
       id: '/privacidade'
       path: '/privacidade'
@@ -65,12 +127,30 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/taxi-dog': {
+      id: '/taxi-dog'
+      path: '/taxi-dog'
+      fullPath: '/taxi-dog'
+      preLoaderRoute: typeof TaxiDogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tosa': {
+      id: '/tosa'
+      path: '/tosa'
+      fullPath: '/tosa'
+      preLoaderRoute: typeof TosaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AtendimentoRoute: AtendimentoRoute,
+  BanhoRoute: BanhoRoute,
   PrivacidadeRoute: PrivacidadeRoute,
+  TaxiDogRoute: TaxiDogRoute,
+  TosaRoute: TosaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
