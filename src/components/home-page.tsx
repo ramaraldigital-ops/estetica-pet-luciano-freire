@@ -11,7 +11,7 @@ import {
   Truck,
   X,
 } from "lucide-react";
-import { FAQ, HOURS, SITE, WA_BOOK, whatsappHref } from "@/lib/site";
+import { FAQ, HOURS, MAPS_EMBED, SITE, WA_BOOK, whatsappHref } from "@/lib/site";
 
 const NAV = [
   { href: "#sobre", label: "Sobre" },
@@ -399,11 +399,12 @@ export function HomePage() {
               </a>
             </div>
             <iframe
-              title="Mapa da Estética Pet Luciano Freire"
+              title="Mapa da Estética Pet Luciano Freire no Jardim Cocaia"
               className="h-80 w-full rounded-card border-0 bg-cream lg:h-full lg:min-h-96"
               loading="lazy"
+              allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
-              src={`https://maps.google.com/maps?q=place_id:${SITE.placeId}&z=16&output=embed`}
+              src={MAPS_EMBED}
             />
           </div>
         </section>

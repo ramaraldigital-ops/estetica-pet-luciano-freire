@@ -15,6 +15,11 @@ export const SITE = {
   geo: { lat: -23.4440754, lng: -46.5216413 },
 } as const;
 
+/** Keyless Google embed. `q=place_id:` is ignored by output=embed and falls back to a world map. */
+export const MAPS_EMBED = `https://maps.google.com/maps?q=${encodeURIComponent(
+  `${SITE.name}, ${SITE.mapsQuery}`,
+)}&ll=${SITE.geo.lat},${SITE.geo.lng}&z=16&hl=pt-BR&t=m&output=embed`;
+
 export const HOURS = [
   ["Segunda a sexta", "9h às 17h"],
   ["Sábado", "9h às 16h"],
