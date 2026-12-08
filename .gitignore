@@ -1,0 +1,15 @@
+node_modules
+.output
+dist
+.vercel
+screenshots
+*.log
+.DS_Store
+.grok/skills
+.grok/references
+.grok/*.png
+.grok/*.html
+.grok/*.log
+.grok/status
+.grok/og-pending
+artifacts
