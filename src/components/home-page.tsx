@@ -370,7 +370,7 @@ export function HomePage() {
           <div className="mx-auto grid max-w-6xl gap-8 px-5 lg:grid-cols-2">
             <div>
               <p className="text-xs font-medium tracking-[0.22em] text-gold-ink uppercase">Onde estamos</p>
-              <h2 className="mt-3 text-4xl sm:text-5xl">Cocaia, com hora marcada.</h2>
+              <h2 className="mt-3 text-4xl sm:text-5xl">Jardim Cocaia, com hora marcada.</h2>
               <address className="mt-6 text-lg not-italic">
                 {SITE.addressLines.map((line) => (
                   <span key={line} className="block">
